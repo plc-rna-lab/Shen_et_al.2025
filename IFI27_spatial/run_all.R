@@ -1,0 +1,7 @@
+args <- commandArgs(trailingOnly = FALSE)
+script_arg <- sub("^--file=", "", args[grepl("^--file=", args)][1])
+project <- normalizePath(file.path(dirname(script_arg), ".."), winslash = "/", mustWork = TRUE)
+scripts <- file.path(project, "scripts")
+source(file.path(scripts, "download_data.R"), local = FALSE)
+source(file.path(scripts, "run_analysis.R"), local = FALSE)
+source(file.path(scripts, "make_maps.R"), local = FALSE)
